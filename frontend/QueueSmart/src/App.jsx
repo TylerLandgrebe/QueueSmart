@@ -13,6 +13,9 @@ import ServiceManagement from "./pages/admin/ServiceManagement.jsx"
 import QueueManagement from "./pages/admin/QueueManagement.jsx"
 import Profile from './pages/Profile.jsx'
 
+// chatbot
+import ChatbotWiget from "./components/ChatbotWidget.jsx"
+
 function RequireRole({ role, children }) {
   const { user, loading } = useAuth()
 
@@ -43,6 +46,7 @@ function App() {
           <Route path="/queue-management" element={<RequireRole role="admin"><QueueManagement /></RequireRole>} />
         </Routes>
       </Router>
+      <ChatbotWiget />
     </AuthProvider>
   )
 }
