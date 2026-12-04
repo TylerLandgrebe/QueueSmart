@@ -79,7 +79,7 @@
 .report-summary { grid-template-columns: repeat(5, 1fr); margin-top: 12px; }
 .report-section { margin-bottom: 34px; }
 .report-placeholder { margin: 0; padding: 22px 14px; border: 1px dashed var(--line); color: var(--muted); text-align: center; }
-.report-status { white-space: nowrap; }
+.report-status, .report-time { white-space: nowrap; }
 .report-status::before { display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: #817b82; content: ''; }
 .report-status.is-served { color: #28613b; }
 .report-status.is-served::before { background: #38764d; }

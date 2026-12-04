@@ -135,6 +135,10 @@ function Reports() {
                       <tr>
                         <th scope="col">Service</th>
                         <th scope="col">Participation</th>
+                        <th scope="col">Waiting</th>
+                        <th scope="col">Served</th>
+                        <th scope="col">Left</th>
+                        <th scope="col">Removed</th>
                         <th scope="col">Avg. wait</th>
                       </tr>
                     </thead>
@@ -143,6 +147,10 @@ function Reports() {
                         <tr key={activity.serviceId}>
                           <td className="service-name-cell"><strong>{serviceName(activity.serviceId)}</strong></td>
                           <td>{activity.participationCount}</td>
+                          <td>{activity.waitingCount}</td>
+                          <td>{activity.servedCount}</td>
+                          <td>{activity.leftCount}</td>
+                          <td>{activity.removedCount}</td>
                           <td>{formatMinutes(activity.averageWaitMinutes)}</td>
                         </tr>
                       ))}
@@ -198,6 +206,8 @@ function Reports() {
                       <tr>
                         <th scope="col">Customer</th>
                         <th scope="col">Service</th>
+                        <th scope="col">Joined at</th>
+                        <th scope="col">Ended at</th>
                         <th scope="col">Wait</th>
                         <th scope="col">Status</th>
                       </tr>
@@ -210,6 +220,8 @@ function Reports() {
                             {detail.fullName && <span>{detail.email}</span>}
                           </td>
                           <td>{detail.serviceName}</td>
+                          <td className="report-time">{formatDateTime(detail.joinedAt)}</td>
+                          <td className="report-time">{formatDateTime(detail.endedAt)}</td>
                           <td>{formatMinutes(detail.waitMinutes)}</td>
                           <td>
                             <span className={`report-status is-${detail.status}`}>
@@ -219,7 +231,7 @@ function Reports() {
                         </tr>
                       ))}
                       {reportData.participation.length === 0 && (
-                        <tr><td className="table-empty" colSpan="4">No queue entries match these filters.</td></tr>
+                        <tr><td className="table-empty" colSpan="6">No queue entries match these filters.</td></tr>
                       )}
                     </tbody>
                   </table>
