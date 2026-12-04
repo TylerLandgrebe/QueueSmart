@@ -149,12 +149,12 @@ function Login(){
                 <div className='login-container'>
                     {message && <p className={`login-message ${message.type}`} role={message.type === "error" ? "alert" : "status"}>{message.text}</p>}
 
-                    <label htmlFor="uname"><b>Username</b></label>
+                    <label htmlFor="uname"><b>Email</b></label>
                     <input 
                         id="uname" 
                         ref={usernameInput}
                         type="text" 
-                        placeholder="Enter Username" 
+                        placeholder="Enter Email" 
                         value={username}
                         onChange={(e) => setUsername(e.target.value)}
                         required 

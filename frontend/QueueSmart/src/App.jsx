@@ -12,6 +12,7 @@ import AdminDashboard from "./pages/admin/AdminDashboard.jsx"
 import ServiceManagement from "./pages/admin/ServiceManagement.jsx"
 import QueueManagement from "./pages/admin/QueueManagement.jsx"
 import Profile from './pages/Profile.jsx'
+import Reports from './pages/admin/Reports.jsx'
 
 // chatbot
 import ChatbotWiget from "./components/ChatbotWidget.jsx"
@@ -44,6 +45,7 @@ function App() {
           <Route path="/admin-dashboard" element={<RequireRole role="admin"><AdminDashboard /></RequireRole>} />
           <Route path="/service-management" element={<RequireRole role="admin"><ServiceManagement /></RequireRole>} />
           <Route path="/queue-management" element={<RequireRole role="admin"><QueueManagement /></RequireRole>} />
+          <Route path="/reports" element={<RequireRole role="admin"><Reports /></RequireRole>} />
         </Routes>
       </Router>
       <ChatbotWiget />

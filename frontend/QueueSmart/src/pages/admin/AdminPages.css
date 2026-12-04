@@ -68,8 +68,31 @@
 .form-actions { display: flex; align-items: center; gap: 15px; padding-top: 2px; }
 .save-message { margin: 0; color: #28613b; font-family: Arial, sans-serif; font-size: 12px; }
 
+.save-message.is-error { color: #a3312b; }
+
+/* Reports page */
+.report-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; margin: 24px 0 18px; padding: 17px 20px; border: 1px solid var(--line); border-top: 4px solid var(--purple); background: #fff; }
+.report-filters label { display: grid; gap: 6px; color: #3f3942; font-family: Arial, sans-serif; font-size: 12px; font-weight: 600; }
+.report-filters select, .report-filters input { box-sizing: border-box; min-width: 170px; min-height: 38px; padding: 8px 9px; border: 1px solid #bcb5bf; border-radius: 2px; background: #fff; color: var(--ink); font-family: Arial, sans-serif; font-size: 13px; }
+.admin-page button:disabled { cursor: not-allowed; opacity: .55; }
+.report-meta { margin: 0; color: var(--muted); font-family: 'Courier New', Courier, monospace; font-size: 12px; }
+.report-summary { grid-template-columns: repeat(5, 1fr); margin-top: 12px; }
+.report-section { margin-bottom: 34px; }
+.report-placeholder { margin: 0; padding: 22px 14px; border: 1px dashed var(--line); color: var(--muted); text-align: center; }
+.report-status { white-space: nowrap; }
+.report-status::before { display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: #817b82; content: ''; }
+.report-status.is-served { color: #28613b; }
+.report-status.is-served::before { background: #38764d; }
+.report-status.is-waiting { color: var(--purple); }
+.report-status.is-waiting::before { background: var(--purple); }
+.report-status.is-removed { color: #a3312b; }
+.report-status.is-removed::before { background: #a3312b; }
+
 @media (max-width: 900px) {
   .management-grid { grid-template-columns: 1fr; }
+  .report-summary { grid-template-columns: repeat(3, 1fr); }
+  .report-summary p:nth-child(4) { border-left: 0; }
+  .report-summary p:nth-child(n + 4) { border-top: 1px solid var(--line); }
 }
 @media (max-width: 650px) {
   .admin-page { margin-left: 70px; padding: 26px 15px 38px; }
@@ -79,5 +102,7 @@
   .overview-strip span { font-size: 12px; }
   .service-toolbar { align-items: flex-start; flex-direction: column; }
   .service-search { width: 100%; }
+  .report-filters { flex-direction: column; align-items: stretch; }
+  .report-filters select, .report-filters input { width: 100%; }
   .admin-table th, .admin-table td { padding: 10px; }
 }

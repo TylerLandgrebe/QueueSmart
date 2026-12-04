@@ -90,6 +90,10 @@ function NavigationBar( {userType} ){
                     <i className="fa-solid fa-calendar" />
                     <span className="tooltip">Appointments</span>
                 </NavLink>
+                <NavLink className={navClass} to="/reports">
+                    <i className="fa-solid fa-chart-line" />
+                    <span className="tooltip">Reports</span>
+                </NavLink>
                 
                 <ProfileMenu onLogout={handleLogout} />
             </>
