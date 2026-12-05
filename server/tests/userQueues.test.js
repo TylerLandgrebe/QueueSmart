@@ -767,6 +767,44 @@ describe('Queue routes - GET /api/queues/summary', () => {
     })
 })
 
+describe('Queue assistant', () => {
+    test('reads live positions for the signed-in user and compares open queues', async () => {
+        const alice = await loginAs('alice@email.com')
+        const bob = await loginAs('bob@email.com')
+        const admin = await loginAs('admin@email.com')
+
+        await alice.post('/api/queues/join').send({ serviceId: 'advising' }).expect(201)
+        const ask = (agent, message) => agent.post('/api/chatbot').send({ message }).expect(200)
+        expect((await ask(bob, "What's my position in line?")).body.reply)
+            .toBe("You aren't currently waiting in any queues.")
+
+        await bob.post('/api/queues/join').send({ serviceId: 'advising' }).expect(201)
+        expect((await ask(bob, 'How long is my wait?')).body.reply)
+            .toContain("#2 in line, with an estimated wait of 20 min")
+        expect((await ask(bob, 'Which service has the shortest wait?')).body.reply)
+            .toBe('Shortest estimated wait right now: 0 min (Financial Aid).')
+        expect((await ask(bob, 'Is IT Help Desk open?')).body.reply)
+            .toBe('IT Help Desk is currently closed.')
+
+        await admin.post('/api/queues/advising/serve-next').expect(200)
+        expect((await ask(bob, "What's my position in line?")).body.reply)
+            .toContain("#1 in line")
+        expect((await ask(alice, "What's my position in line?")).body.reply)
+            .toContain('you were recently served')
+    })
+
+    test('enforces login, user role, and the message limit', async () => {
+        const admin = await loginAs('admin@email.com')
+        const alice = await loginAs('alice@email.com')
+        const body = { message: 'Which queues are open?' }
+
+        await request(app).post('/api/chatbot').send(body).expect(401)
+        await admin.post('/api/chatbot').send(body).expect(403)
+        await alice.post('/api/chatbot').send({ message: ' ' }).expect(400)
+        await alice.post('/api/chatbot').send({ message: 'a'.repeat(501) }).expect(400)
+    })
+})
+
 describe('User and admin portals share one queue (end to end)', () => {
     test('a visitor who joins appears in the admin queue with username, priority and position', async () => {
         const alice = await loginAs('alice@email.com')

@@ -8,6 +8,7 @@ import queueRoutes from './routes/queueRoutes.js'
 import notificationRoutes from "./routes/notificationRoutes.js"
 import historyRoutes from "./routes/historyRoutes.js"
 import reportRoutes from './routes/reportRoutes.js'
+import chatbotRoutes from './routes/chatbotRoutes.js'
 import { join } from 'node:path'
 
 const app = express()
@@ -37,5 +38,6 @@ app.use("/api/queues", queueRoutes)
 app.use("/api/notifications", notificationRoutes)
 app.use("/api/history", historyRoutes)
 app.use('/api/reports', reportRoutes)
+app.use('/api/chatbot', chatbotRoutes)
 
 export default app

@@ -1,5 +1,5 @@
 import express from 'express'
-import { requireAuth, requireAdmin } from '../middleware/authMiddleware.js'
+import { requireAuth, requireAdmin, requireUser } from '../middleware/authMiddleware.js'
 import { services } from '../data/servicesData.js'
 import {
     getQueue,
@@ -19,14 +19,6 @@ import {
 const router = express.Router()
 
 router.use(requireAuth)
-
-// Only regular users take part in queues (admins manage them instead).
-function requireUser(req, res, next) {
-    if (req.user?.role !== 'user') {
-        return res.status(403).json({ error: 'User access required' })
-    }
-    next()
-}
 
 const USER_ERROR_STATUS = {
     invalid: 400,
